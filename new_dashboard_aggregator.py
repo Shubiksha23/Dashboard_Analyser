@@ -8,7 +8,7 @@ from pymongo.errors import ConnectionFailure
 from dateutil import parser
 from dotenv import load_dotenv
 
-load_dotenv(dotenv_path=".env.dev")
+load_dotenv(dotenv_path=".env")
 
 # --- Logging Configuration ---
 LOG_DIR = "logs"
@@ -22,37 +22,58 @@ logging.basicConfig(
 logger = logging.getLogger(__name__)
 
 # --- Configuration ---
-DEST_MONGO_URI = os.getenv("DASHBOARD_MONGO_URI", "mongodb://superadmin1:Secure4013212523226@34.93.222.178:27017/")
-DEST_DB_NAME = os.getenv("DASHBOARD_DB_NAME", "mydb")
+DEST_MONGO_URI = os.getenv("DASHBOARD_MONGO_URI", "mongodb+srv://voiceagentadmin:SuperSecure123!@voice-agent-prod-db.htvebby.mongodb.net/?retryWrites=true&w=majority&appName=voice-agent-prod-db")
+DEST_DB_NAME = os.getenv("DASHBOARD_DB_NAME", "VoiceAgentDB")
 DEST_PLATFORM_ANALYTICS_COLLECTION = "daily_platform_analytics"
 DEST_COMPANY_ANALYTICS_COLLECTION = "daily_company_analytics"
 DEST_COMPANIES_COLLECTION = "companies"
 DEST_RECENT_CALL_TRACKER_COLLECTION = "recent_call_tracker_records"
 
 CLIENT_CONFIGS = {
-"MAHE": {
-    "mongo_uri": os.getenv("MAHE_MONGO_URI", DEST_MONGO_URI),
-    "db_name": "mydb",
-    "collection_name": "MAHE",
-    "field_map": {"client": "client","call_direction": "call_direction","call_duration_seconds": "metadata.call_duration_seconds","last_disposition": "lastDisposition","rating": "rating","date_field_in_db": "Timestamp",   "phone_number": "phoneNumber","joined_status": "metadata.joined","name": "name","email": "email","call_start_time": "metadata.call_start_time","recording_url": "call_recording_link","callNotes": "callNotes"
-    }
-},
-    "USC": {
-    "mongo_uri": os.getenv("USC_MONGO_URI", DEST_MONGO_URI),
-    "db_name": "mydb",   
-    "collection_name": "USC",
-    "field_map": {"client": "client","call_direction": "call_direction","call_duration_seconds": "metadata.call_duration_seconds","last_disposition": "lastDisposition","rating": "rating","date_field_in_db": "Timestamp",  "phone_number": "phoneNumber","joined_status": "metadata.joined","name": "name","email": "email","call_start_time": "metadata.call_start_time","recording_url": "call_recording_link","callNotes": "callNotes"
-    }
-},
+# "MAHE": {
+#     "mongo_uri": os.getenv("MAHE_MONGO_URI", DEST_MONGO_URI),
+#     "db_name": "mydb",
+#     "collection_name": "MAHE",
+#     "field_map": {"client": "client","call_direction": "call_direction","call_duration_seconds": "metadata.call_duration_seconds","last_disposition": "lastDisposition","rating": "rating","date_field_in_db": "Timestamp",   "phone_number": "phoneNumber","joined_status": "metadata.joined","name": "name","email": "email","call_start_time": "metadata.call_start_time","recording_url": "call_recording_link","callNotes": "callNotes"
+#     }
+# },
+#     "USC": {
+#     "mongo_uri": os.getenv("USC_MONGO_URI", DEST_MONGO_URI),
+#     "db_name": "mydb",   
+#     "collection_name": "USC",
+#     "field_map": {"client": "client","call_direction": "call_direction","call_duration_seconds": "metadata.call_duration_seconds","last_disposition": "lastDisposition","rating": "rating","date_field_in_db": "Timestamp",  "phone_number": "phoneNumber","joined_status": "metadata.joined","name": "name","email": "email","call_start_time": "metadata.call_start_time","recording_url": "call_recording_link","callNotes": "callNotes"
+#     }
+# },
 
-"AIMS": {
-    "mongo_uri": os.getenv("AIMS_MONGO_URI", DEST_MONGO_URI),
-    "db_name": "mydb", 
-    "collection_name": "AIMS",
-    "field_map": {"client": "client","call_direction": "call_direction","call_duration_seconds": "metadata.call_duration_seconds","last_disposition": "lastDisposition","rating": "rating","date_field_in_db": "Timestamp",  "phone_number": "phoneNumber","joined_status": "metadata.joined","name": "name","email": "email","call_start_time": "metadata.call_start_time","recording_url": "call_recording_link","callNotes": "callNotes"
-    }
+# "AIMS": {
+#     "mongo_uri": os.getenv("AIMS_MONGO_URI", DEST_MONGO_URI),
+#     "db_name": "mydb", 
+#     "collection_name": "AIMS",
+#     "field_map": {"client": "client","call_direction": "call_direction","call_duration_seconds": "metadata.call_duration_seconds","last_disposition": "lastDisposition","rating": "rating","date_field_in_db": "Timestamp",  "phone_number": "phoneNumber","joined_status": "metadata.joined","name": "name","email": "email","call_start_time": "metadata.call_start_time","recording_url": "call_recording_link","callNotes": "callNotes"
+#     }
+# },
+# "UPES": {
+    #     "mongo_uri": os.getenv("UPES_MONGO_URI", DEST_MONGO_URI),
+    #     "db_name": "VoiceAgentDB", "collection_name": "upes_main",
+    #     "field_map": { "client": "client", "call_direction": "call_direction", "call_duration_seconds": "metadata.call_duration_seconds", "last_disposition": "lastDisposition", "rating": "rating", "date_field_in_db": "metadata.date", "phone_number": "phoneNumber", "joined_status": "metadata.joined", "name": "name", "email": "email", "call_start_time": "metadata.call_start_time", "recording_url": "call_recording_link" }
+    # },
+
+"Realm": {
+        "mongo_uri": os.getenv("REALM_MONGO_URI", DEST_MONGO_URI),
+        "db_name": "VoiceAgentDB", "collection_name": "Realm",
+        "field_map": { "client": "client", "call_direction": "call_direction", "call_duration_seconds": "metadata.call_duration_seconds", "last_disposition": "lastDisposition", "rating": "rating", "date_field_in_db": "Timestamp", "phone_number": "phoneNumber", "joined_status": "metadata.joined", "name": "name", "email": "email", "call_start_time": "metadata.call_start_time", "recording_url": "call_recording_link" }
+    },
+"WeddingVerse": {
+    "mongo_uri": os.getenv("WEDDINGVERSE_MONGO_URI", DEST_MONGO_URI),
+    "db_name": "VoiceAgentDB", "collection_name": "wedding_verse_call_logs",
+    "field_map": { "client": "client", "call_direction": "call_direction", "call_duration_seconds": "metadata.call_duration_seconds", "vendor_interest": "vendor_interest", "date_field_in_db": "Timestamp", "phone_number": "phoneNumber", "name": "name", "email": "vendorEmail", "call_start_time": "metadata.call_start_time", "recording_url": "gcp_recording_url" }
+    },
+"Luna": {
+    "mongo_uri": os.getenv("LUNA_MONGO_URI", DEST_MONGO_URI),
+    "db_name": "VoiceAgentDB",
+    "collection_name": "luna",
+    "field_map": {"client": "client","call_direction": "call_direction","call_duration_seconds": "metadata.call_duration_seconds","last_disposition": "lastDisposition","rating": "rating","date_field_in_db": "Timestamp","phone_number": "phoneNumber","joined_status": "metadata.joined","name": "name","email": "email","call_start_time": "metadata.call_start_time","recording_url": "call_recording_link"}
 }
-
 }
 
 # --- Helper Functions ---
